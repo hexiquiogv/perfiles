@@ -75,16 +75,16 @@
                     {data:'uuid', name:'uuid', orderable:false, visible:false},
 
                     {data:'folio', name:'folio'},
-                    {data:'no_economico', name:'no_economico'},
-                    {data:'tipo_vehiculo', name:'tipo_vehiculo', class:'text-capitalize'},
-                    {data:'marca', name:'marca', class:'text-capitalize'},
-                    {data:'linea', name:'linea', class:'text-capitalize'},
-                    {data:'placa', name:'placa', class:'text-uppercase'},
+                    {data:'vehiculo.no_economico', name:'vehiculo.no_economico'},
+                    {data:'vehiculo.tipo_vehiculo.name', name:'vehiculo.tipo_vehiculo.name', class:'text-capitalize'},
+                    {data:'vehiculo.marca.name', name:'vehiculo.marca.name', class:'text-capitalize'},
+                    {data:'vehiculo.linea.name', name:'vehiculo.linea.name', class:'text-capitalize'},
+                    {data:'vehiculo.placa', name:'vehiculo.placa', class:'text-uppercase'},
 
-                    {data:'empresa', name:'empresa', class:'text-uppercase'},
-                    {data:'sucursal', name:'sucursal', class:'text-uppercase'},
-                    {data:'area', name:'area', class:'text-uppercase'},
-                    {data:'chofer', name:'chofer', class:'text-uppercase', orderable:true, visible:true},
+                    {data:'vehiculo.empresa.name', name:'vehiculo.empresa.name', class:'text-uppercase'},
+                    {data:'vehiculo.sucursal.name', name:'vehiculo.sucursal.name', class:'text-uppercase'},
+                    {data:'vehiculo.area.name', name:'vehiculo.area.name', class:'text-uppercase'},
+                    {data:'fullname', name:'fullname', class:'text-uppercase', orderable:true, visible:true},
 
                     {data:'servicios', name:'servicios', class:'text-capitalize'},
                     

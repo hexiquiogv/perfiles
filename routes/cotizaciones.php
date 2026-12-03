@@ -21,37 +21,18 @@ Route::middleware(['roles'=>'allow_to_roles:admin|super_admin'])->group(function
 	Route::match(['get', 'post'],'cotizaciones.list', function() {
 		$estatus = Catalogo::find_item(Catalogo::ESTATUS_MANTENIMIENTO,Catalogo::COTIZANDO)->first();
 		$items = Mantenimiento::query()
-					->with(['estatus:id,name','chofer'])
+					->with(['estatus:id,name','vehiculo','vehiculo.area:id,name','vehiculo.empresa:id,name',
+						'vehiculo.sucursal:id,name','vehiculo.marca:id,name','vehiculo.linea:id,name',
+						'vehiculo.tipo_vehiculo:id,name','chofer'])
 					->where('estatus_id',$estatus->id)
 					->select('mantenimientos.*');
 
 		return DataTables::eloquent($items)
-				->addColumn('no_economico', function($item){
-					return json_decode($item->datos_vehiculo)->no_economico;
+				->addColumn('fullname', function($item){
+					return $item->chofer->fullname ?? "";
 				})
-				->addColumn('tipo_vehiculo', function($item){
-					return json_decode($item->datos_vehiculo)->tipo_vehiculo;
-				})
-				->addColumn('marca', function($item){
-					return json_decode($item->datos_vehiculo)->marca;
-				})
-				->addColumn('linea', function($item){
-					return json_decode($item->datos_vehiculo)->linea;
-				})
-				->addColumn('placa', function($item){
-					return json_decode($item->datos_vehiculo)->placa;
-				})
-				->addColumn('empresa', function($item){
-					return json_decode($item->datos_vehiculo)->empresa;
-				})
-				->addColumn('sucursal', function($item){
-					return json_decode($item->datos_vehiculo)->sucursal;
-				})
-				->addColumn('area', function($item){
-					return json_decode($item->datos_vehiculo)->area;
-				})
-				->addColumn('chofer', function($item){
-					return json_decode($item->datos_vehiculo)->chofer;
+				->addColumn('servicios', function($item){
+					return $item->getServicios() ?? "";
 				})
 				->addColumn('acciones', function($item){ 
 		        	$item_id = $item->uuid;
